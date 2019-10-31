@@ -1,0 +1,65 @@
+Recommended OS: Ubuntu 18.04 on GCE, us-central1 is recommended but if the SSH latency isn't great feel free to use other places. n1-standard-2 should be enough but could be larger.
+
+# VM setup
+
+Install basic tools:
+
+```
+sudo apt-get install build-essential \
+   libtool \
+   cmake \
+   automake \
+   autoconf \
+   make \
+   ninja-build \
+   curl \
+   unzip \
+   virtualenv \
+   git
+```
+
+Install Bazel tools and LLVM:
+```
+curl -sfL https://raw.githubusercontent.com/envoyproxy/envoy-build-tools/master/build_container/build_container_common.sh \
+  | sudo LLVM_VERSION=9.0.0 LLVM_DISTRO=x86_64-linux-gnu-ubuntu-18.04 LLVM_SHA256SUM=a23b082b30c128c9831dbdd96edad26b43f56624d0ad0ea9edec506f5385038d bash -
+```
+
+# Workspace setup
+
+1. Checkout Envoy
+
+2. Setup clang
+```
+bazel/setup_clang.sh /opt/llvm
+```
+This generate `clang.bazelrc`.
+
+3. Make clang default, add the following line to `user.bazelrc`:
+```
+build --config=clang
+```
+
+4. Setup RBE, add the following lines to `user.bazelrc`
+```
+build --remote_instance_name=projects/getenvoy-package/instances/default_instance
+build --config=remote-clang
+build --config=remote-ci
+build --jobs=80
+build --remote_download_outputs=all
+```
+If you're running outside of GCP, use `--remote_download_minimal` instead of `--remote_download_outputs=all` to save network.
+
+# VSCode
+
+Extensions:
+- [VSCode Remote - SSH](https://code.visualstudio.com/docs/remote/ssh) if building remotely.
+- [vscode-bazel](https://marketplace.visualstudio.com/items?itemName=BazelBuild.vscode-bazel)
+- [vscode-clangd](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.vscode-clangd) make sure to disable Microsoft C/C++ plugin if you installed it. Set clangd path to /opt/llvm/bin/clangd
+
+To setup run:
+```
+tools/gen_compilation_database.py --run_bazel_build
+```
+This may take time depends on machine spec or RBE. Make sure you have `--remote_download_outputs=all` in user.bazelrc.
+
+Open Envoy source root in VSCode (remote if apply).
