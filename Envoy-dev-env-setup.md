@@ -49,7 +49,7 @@ build --config=remote-ci
 build --jobs=80
 build --remote_download_outputs=all
 ```
-If you're running outside of GCP, use `--remote_download_minimal` instead of `--remote_download_outputs=all` to save network.
+If you're running outside of GCP, use `--remote_download_minimal` instead of `--remote_download_outputs=all` to save network. Add your GCE service account to `getenvoy-package` project for RBE access or ask Lizan.
 
 # VSCode
 
