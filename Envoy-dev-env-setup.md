@@ -1,4 +1,6 @@
-Recommended OS: Ubuntu 18.04 on GCE, us-central1 is recommended but if the SSH latency isn't great feel free to use other places. n1-standard-2 should be enough but could be larger.
+Recommended OS: Ubuntu 18.04 on GCE
+
+us-central1 is recommended but if the SSH latency isn't great feel free to use other places. n1-standard-2 should be enough but could be larger.
 
 # VM setup
 
