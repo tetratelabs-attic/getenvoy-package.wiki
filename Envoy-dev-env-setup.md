@@ -4,6 +4,8 @@ us-central1 is recommended but if the SSH latency isn't great feel free to use o
 
 # VM setup
 
+When you create GCE instance, make sure it has all access to Cloud APIs. Add cloud-platform by https://cloud.google.com/sdk/gcloud/reference/alpha/compute/instances/set-scopes
+
 Install basic tools:
 
 ```
