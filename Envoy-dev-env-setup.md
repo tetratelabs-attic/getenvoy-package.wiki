@@ -65,3 +65,5 @@ tools/gen_compilation_database.py --run_bazel_build
 This may take time depends on machine spec or RBE. Make sure you have `--remote_download_outputs=all` in user.bazelrc.
 
 Open Envoy source root in VSCode (remote if apply).
+
+Sometimes clangd fails to reload compilation database, in such case, kill the clangd process (`killall /opt/llvm/bin/clangd`) to force it reload.
