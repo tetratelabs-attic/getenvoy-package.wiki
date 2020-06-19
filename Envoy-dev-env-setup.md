@@ -23,10 +23,21 @@ sudo apt-get install build-essential \
 ```
 
 Install Bazel tools and LLVM:
+
+## LLVM 9.0.0
+
 ```
 curl -sfL https://raw.githubusercontent.com/envoyproxy/envoy-build-tools/master/build_container/build_container_common.sh \
   | sudo LLVM_VERSION=9.0.0 LLVM_DISTRO=x86_64-linux-gnu-ubuntu-18.04 LLVM_SHA256SUM=a23b082b30c128c9831dbdd96edad26b43f56624d0ad0ea9edec506f5385038d bash -
 ```
+
+## LLVM 10.0.0
+
+```
+curl -sfL https://raw.githubusercontent.com/envoyproxy/envoy-build-tools/master/build_container/build_container_common.sh \
+  | sudo LLVM_VERSION=10.0.0 LLVM_DISTRO=x86_64-linux-gnu-ubuntu-18.04 LLVM_SHA256SUM=b25f592a0c00686f03e3b7db68ca6dc87418f681f4ead4df4745a01d9be63843 bash -
+```
+
 
 # Workspace setup
 
