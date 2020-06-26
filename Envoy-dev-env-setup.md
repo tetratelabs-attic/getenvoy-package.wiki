@@ -19,7 +19,8 @@ sudo apt-get install build-essential \
    curl \
    unzip \
    virtualenv \
-   git
+   git \
+   python3-pip
 ```
 
 Install Bazel tools and LLVM:
