@@ -77,7 +77,7 @@ Extensions:
 
 To setup run:
 ```
-tools/gen_compilation_database.py --run_bazel_build
+tools/gen_compilation_database.py --vscode
 ```
 This may take time depends on machine spec or RBE. Make sure you have `--remote_download_outputs=all` in user.bazelrc.
 
