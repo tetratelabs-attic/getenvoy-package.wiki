@@ -68,6 +68,20 @@ build --remote_download_outputs=all
 
 If you're running outside of GCP, use `--remote_download_minimal` instead of `--remote_download_outputs=all` to save network. Add your GCE service account to `getenvoy-package` project for RBE access or ask Lizan.
 
+# Local RBE setup
+
+1. run `gcloud auth application-default login` and authenticate with you tetrate.io account.
+1.
+Put the following in user.bazelrc in Envoy repo root
+```bazel
+build --google_default_credentials
+build --remote_instance_name=projects/getenvoy-package/instances/default_instance
+build --config=remote-clang
+build --config=remote-ci
+build --jobs=80
+```
+1. run `bazel build //source/exe:envoy-static` as normal.
+
 # VSCode
 
 Extensions:
